@@ -1,0 +1,339 @@
+/* =========================================================
+   style.css
+   ---------------------------------------------------------
+   Paleta inspirada en mapas antiguos y naturaleza americana:
+   verdes de selva, azul de océano y un ocre cálido de acento.
+   ========================================================= */
+
+:root {
+  --color-fondo: #eef3ea;
+  --color-fondo-tarjeta: #ffffff;
+  --color-verde-oscuro: #204b3a;
+  --color-verde-medio: #3d7a5c;
+  --color-oceano: #bfe0e8;
+  --color-tierra: #7fae7a;
+  --color-ocre: #c17f3a;
+  --color-texto: #26312c;
+  --color-texto-suave: #5a6b62;
+  --color-correcto: #3d7a5c;
+  --color-incorrecto: #b0463b;
+  --sombra: 0 4px 14px rgba(32, 75, 58, 0.12);
+  --radio: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Verdana, Arial, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--color-verde-oscuro);
+  margin-top: 0;
+}
+
+/* ===================== NAVBAR ===================== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background-color: var(--color-verde-oscuro);
+  color: #fff;
+  padding: 14px 24px;
+}
+
+.navbar__marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar__icono {
+  font-size: 2rem;
+}
+
+.navbar__titulo {
+  color: #fff;
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.navbar__subtitulo {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #cfe3d7;
+}
+
+.navbar__menu a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 0.95rem;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 3px;
+  transition: border-color 0.2s;
+}
+
+.navbar__menu a:hover {
+  border-color: var(--color-ocre);
+}
+
+/* ===================== CONTENEDOR GENERAL ===================== */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+section {
+  margin-bottom: 40px;
+}
+
+.intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 40px;
+}
+
+.intro p {
+  color: var(--color-texto-suave);
+}
+
+/* ===================== BUSCADOR ===================== */
+.buscador {
+  background-color: var(--color-fondo-tarjeta);
+  padding: 18px 20px;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+
+.buscador__etiqueta {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.buscador__caja {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#inputBuscar {
+  padding: 10px 14px;
+  border-radius: var(--radio);
+  border: 1px solid #cdd9d1;
+  font-size: 1rem;
+  width: 260px;
+  max-width: 100%;
+}
+
+#inputBuscar:focus {
+  outline: 2px solid var(--color-verde-medio);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radio);
+  padding: 10px 18px;
+  font-size: 1rem;
+  background-color: var(--color-verde-medio);
+  color: #fff;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background-color: var(--color-verde-oscuro);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.buscador__mensaje {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  color: var(--color-incorrecto);
+  min-height: 1.2em;
+}
+
+/* ===================== MAPA + FICHA ===================== */
+.contenido-principal {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.mapa-contenedor,
+.ficha {
+  background-color: var(--color-fondo-tarjeta);
+  padding: 20px;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.mapa-ayuda {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+  margin-top: -6px;
+}
+
+#mapaSVG {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radio);
+  display: block;
+}
+
+/* Puntos (marcadores) de país dibujados por script.js */
+.punto-pais {
+  fill: var(--color-ocre);
+  stroke: #ffffff;
+  stroke-width: 2;
+  cursor: pointer;
+  transition: r 0.15s, fill 0.15s;
+}
+
+.punto-pais:hover {
+  fill: var(--color-verde-oscuro);
+}
+
+.punto-pais.seleccionado {
+  fill: var(--color-incorrecto);
+  r: 9;
+}
+
+.etiqueta-pais {
+  font-size: 9px;
+  fill: var(--color-verde-oscuro);
+  pointer-events: none;
+  font-family: Georgia, serif;
+}
+
+/* Ficha de información */
+.ficha__vacia {
+  color: var(--color-texto-suave);
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.ficha__nombre {
+  color: var(--color-verde-oscuro);
+  border-bottom: 3px solid var(--color-ocre);
+  display: inline-block;
+  padding-bottom: 4px;
+  margin-bottom: 14px;
+}
+
+.ficha__dato {
+  margin: 10px 0;
+}
+
+.ficha__dato strong {
+  color: var(--color-verde-medio);
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ===================== QUIZ ===================== */
+.quiz {
+  background-color: var(--color-fondo-tarjeta);
+  padding: 24px;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+
+.quiz__contador {
+  color: var(--color-texto-suave);
+  font-weight: bold;
+}
+
+.quiz__opciones {
+  display: grid;
+  gap: 10px;
+  max-width: 480px;
+  margin: 16px auto;
+}
+
+.quiz__opciones button {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  border: 2px solid #cdd9d1;
+  text-align: left;
+}
+
+.quiz__opciones button:hover {
+  border-color: var(--color-verde-medio);
+  background-color: #e2ede2;
+}
+
+.quiz__opciones button.correcta {
+  background-color: var(--color-correcto);
+  border-color: var(--color-correcto);
+  color: #fff;
+}
+
+.quiz__opciones button.incorrecta {
+  background-color: var(--color-incorrecto);
+  border-color: var(--color-incorrecto);
+  color: #fff;
+}
+
+.quiz__opciones button:disabled {
+  cursor: default;
+}
+
+.quiz__feedback {
+  font-weight: bold;
+  min-height: 1.4em;
+}
+
+.oculto {
+  display: none;
+}
+
+/* ===================== PIE DE PÁGINA ===================== */
+.pie {
+  text-align: center;
+  padding: 16px;
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 800px) {
+  .contenido-principal {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .navbar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .navbar__menu a {
+    margin: 0 8px;
+  }
+
+  #inputBuscar {
+    width: 100%;
+  }
+}

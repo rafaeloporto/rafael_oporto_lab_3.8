@@ -1,0 +1,1 @@
+Este proyecto no necesita imágenes externas: el mapa se dibuja con SVG directamente en el navegador. Puedes guardar aquí capturas o imágenes propias si quieres decorar más el proyecto.

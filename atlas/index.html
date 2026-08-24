@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Interactivo | América</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar">
+    <div class="navbar__marca">
+      <span class="navbar__icono">🌎</span>
+      <div>
+        <h1 class="navbar__titulo">Atlas Interactivo</h1>
+        <p class="navbar__subtitulo">Un viaje por el continente americano</p>
+      </div>
+    </div>
+
+    <!-- Enlaces internos para moverse por la página -->
+    <nav class="navbar__menu">
+      <a href="#mapa">Mapa</a>
+      <a href="#ficha">País</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== INTRODUCCIÓN ===================== -->
+    <section class="intro">
+      <h2>Explora los países de América</h2>
+      <p>
+        Haz clic en un punto del mapa o busca un país por su nombre para
+        conocer su capital, su población, su idioma, su historia, su cultura
+        y su economía. Al final, pon a prueba lo que aprendiste con un quiz.
+      </p>
+    </section>
+
+    <!-- ===================== BUSCADOR ===================== -->
+    <section class="buscador">
+      <label for="inputBuscar" class="buscador__etiqueta">Buscar país:</label>
+      <div class="buscador__caja">
+        <input
+          type="text"
+          id="inputBuscar"
+          placeholder="Ejemplo: Brasil, México, Perú..."
+          autocomplete="off"
+        />
+        <button id="btnBuscar">Buscar</button>
+      </div>
+      <p id="mensajeBuscar" class="buscador__mensaje"></p>
+    </section>
+
+    <!-- ===================== MAPA + FICHA ===================== -->
+    <section class="contenido-principal" id="mapa">
+
+      <!-- Mapa interactivo dibujado en SVG -->
+      <div class="mapa-contenedor">
+        <h2>Mapa de América</h2>
+        <p class="mapa-ayuda">Haz clic en un punto para ver la información del país.</p>
+        <svg
+          id="mapaSVG"
+          viewBox="0 0 500 640"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Mapa esquemático de América con puntos por país"
+        >
+          <!-- Fondo de océano -->
+          <rect x="0" y="0" width="500" height="640" fill="var(--color-oceano)" />
+
+          <!-- Continente dibujado de forma sencilla (silueta esquemática, no cartográfica) -->
+          <g fill="var(--color-tierra)" opacity="0.9">
+            <ellipse cx="175" cy="90" rx="110" ry="75" />
+            <ellipse cx="150" cy="190" rx="85" ry="55" />
+            <path d="M120 230 Q160 260 150 300 Q140 330 190 340 Q150 360 140 320 Q100 290 120 230 Z" />
+            <ellipse cx="230" cy="380" rx="95" ry="90" />
+            <path d="M170 460 Q230 470 250 520 Q260 580 220 610 Q190 600 190 550 Q170 500 170 460 Z" />
+          </g>
+
+          <!-- Aquí el script.js dibuja los puntos de cada país -->
+          <g id="capaPaises"></g>
+        </svg>
+      </div>
+
+      <!-- Ficha de información del país seleccionado -->
+      <div class="ficha" id="ficha">
+        <h2>Información del país</h2>
+        <div id="fichaContenido" class="ficha__contenido">
+          <p class="ficha__vacia">
+            👆 Selecciona un país en el mapa o usa el buscador para ver su información aquí.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================== QUIZ ===================== -->
+    <section class="quiz" id="quiz">
+      <h2>Quiz: ¿Qué tanto sabes de América?</h2>
+
+      <div id="quizContenedor">
+        <!-- Pantalla de inicio del quiz -->
+        <div id="quizInicio">
+          <p>Responde preguntas de geografía, historia y cultura del continente.</p>
+          <button id="btnIniciarQuiz">Comenzar quiz</button>
+        </div>
+
+        <!-- Pregunta actual (oculto al inicio) -->
+        <div id="quizPregunta" class="oculto">
+          <p class="quiz__contador"><span id="quizNumero">1</span> / <span id="quizTotal">10</span></p>
+          <h3 id="quizTexto"></h3>
+          <div id="quizOpciones" class="quiz__opciones"></div>
+          <p id="quizFeedback" class="quiz__feedback"></p>
+          <button id="btnSiguiente" class="oculto">Siguiente pregunta</button>
+        </div>
+
+        <!-- Resultado final (oculto al inicio) -->
+        <div id="quizResultado" class="oculto">
+          <h3>¡Terminaste el quiz!</h3>
+          <p id="quizPuntaje"></p>
+          <button id="btnReiniciarQuiz">Volver a intentar</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>Atlas Interactivo — Proyecto escolar de geografía · Hecho con HTML, CSS y JavaScript</p>
+  </footer>
+
+  <!-- Los datos se cargan antes que la lógica -->
+  <script src="datos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
