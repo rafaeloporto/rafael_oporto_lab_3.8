@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NaturaAtlas — Explora el mundo</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Botón para abrir el menú lateral en móviles -->
+    <button id="btnMenu" class="btn-menu" aria-label="Abrir menú">☰</button>
+
+    <!-- Fondo oscuro que aparece detrás del menú lateral en móvil -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- ===================== MENÚ LATERAL ===================== -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <span class="logo">🌿 NaturaAtlas</span>
+            <button id="btnCerrarMenu" class="btn-cerrar-menu" aria-label="Cerrar menú">✕</button>
+        </div>
+
+        <nav class="menu">
+            <button class="menu-item activo" data-seccion="inicio">
+                <span class="menu-icono">🏠</span> Inicio
+            </button>
+            <button class="menu-item" data-seccion="paises">
+                <span class="menu-icono">🌎</span> Países
+            </button>
+            <button class="menu-item" data-seccion="fauna">
+                <span class="menu-icono">🐾</span> Fauna
+            </button>
+            <button class="menu-item" data-seccion="maravillas">
+                <span class="menu-icono">🏞️</span> Maravillas Naturales
+            </button>
+            <button class="menu-item" data-seccion="busqueda">
+                <span class="menu-icono">🔎</span> Búsqueda
+            </button>
+            <button class="menu-item" data-seccion="acerca">
+                <span class="menu-icono">ℹ️</span> Acerca de
+            </button>
+        </nav>
+    </aside>
+
+    <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+    <main id="contenido" class="contenido">
+
+        <!-- ---------- SECCIÓN INICIO ---------- -->
+        <section id="inicio" class="seccion activa">
+            <div class="hero tarjeta">
+                <div class="hero-texto">
+                    <h1>Explora el mundo.<br>Descubre la naturaleza.</h1>
+                    <p>Un atlas interactivo para conocer nuestros continentes, su fauna y algunas de las maravillas
+                        naturales más sorprendentes del planeta.</p>
+                    <button class="boton-principal" data-ir="paises">Comenzar exploración</button>
+                </div>
+                <div class="hero-imagen">
+                    <img src="img/planeta.jpg"
+                        alt="Planeta Tierra visto desde el espacio">
+                </div>
+            </div>
+
+            <h2 class="titulo-seccion">Un vistazo rápido</h2>
+            <div class="tarjetas-resumen">
+                <div class="tarjeta mini-tarjeta">
+                    <span class="mini-icono">🌎</span>
+                    <h3>6</h3>
+                    <p>Continentes por explorar</p>
+                </div>
+                <div class="tarjeta mini-tarjeta">
+                    <span class="mini-icono">🐾</span>
+                    <h3>10</h3>
+                    <p>Especies representativas</p>
+                </div>
+                <div class="tarjeta mini-tarjeta">
+                    <span class="mini-icono">🏞️</span>
+                    <h3>6</h3>
+                    <p>Maravillas naturales</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- SECCIÓN PAÍSES / CONTINENTES ---------- -->
+        <section id="paises" class="seccion">
+            <h2 class="titulo-seccion">Explora los Continentes</h2>
+            <p class="subtitulo-seccion">Conoce la ubicación, geografía y diversidad natural de cada continente.</p>
+
+            <!-- Filtro por continente -->
+            <div class="filtros" id="filtrosContinentes">
+                <button class="filtro-btn activo" data-filtro="todos">Todos</button>
+                <button class="filtro-btn" data-filtro="america">América</button>
+                <button class="filtro-btn" data-filtro="europa">Europa</button>
+                <button class="filtro-btn" data-filtro="asia">Asia</button>
+                <button class="filtro-btn" data-filtro="africa">África</button>
+                <button class="filtro-btn" data-filtro="oceania">Oceanía</button>
+                <button class="filtro-btn" data-filtro="antartida">Antártida</button>
+            </div>
+
+            <div class="grid-tarjetas" id="contenedorContinentes"></div>
+        </section>
+
+        <!-- ---------- SECCIÓN FAUNA ---------- -->
+        <section id="fauna" class="seccion">
+            <h2 class="titulo-seccion">Fauna del Mundo</h2>
+            <p class="subtitulo-seccion">Especies representativas de cada rincón del planeta.</p>
+
+            <!-- Filtro por continente -->
+            <div class="filtros" id="filtrosFauna">
+                <button class="filtro-btn activo" data-filtro="todos">Todos</button>
+                <button class="filtro-btn" data-filtro="america">América</button>
+                <button class="filtro-btn" data-filtro="europa">Europa</button>
+                <button class="filtro-btn" data-filtro="asia">Asia</button>
+                <button class="filtro-btn" data-filtro="africa">África</button>
+                <button class="filtro-btn" data-filtro="oceania">Oceanía</button>
+                <button class="filtro-btn" data-filtro="antartida">Antártida</button>
+            </div>
+
+            <div class="grid-tarjetas" id="contenedorFauna"></div>
+        </section>
+
+        <!-- ---------- SECCIÓN MARAVILLAS NATURALES ---------- -->
+        <section id="maravillas" class="seccion">
+            <h2 class="titulo-seccion">Maravillas Naturales</h2>
+            <p class="subtitulo-seccion">Lugares que muestran la fuerza y belleza de la naturaleza.</p>
+
+            <!-- Carrusel de imágenes -->
+            <div class="carrusel tarjeta" id="carrusel">
+                <div class="carrusel-viewport">
+                    <div class="carrusel-track" id="carruselTrack"></div>
+                </div>
+                <button class="carrusel-btn anterior" id="btnAnterior" aria-label="Imagen anterior">‹</button>
+                <button class="carrusel-btn siguiente" id="btnSiguiente" aria-label="Imagen siguiente">›</button>
+                <div class="carrusel-indicadores" id="carruselIndicadores"></div>
+            </div>
+
+            <div class="grid-tarjetas" id="contenedorMaravillas"></div>
+        </section>
+
+        <!-- ---------- SECCIÓN BÚSQUEDA ---------- -->
+        <section id="busqueda" class="seccion">
+            <h2 class="titulo-seccion">Buscar</h2>
+            <p class="subtitulo-seccion">Escribe el nombre de un continente, un animal o una maravilla natural.</p>
+
+            <div class="campo-busqueda tarjeta">
+                <span class="icono-busqueda">🔎</span>
+                <input type="text" id="inputBusqueda" placeholder="Buscar continentes, animales o maravillas...">
+            </div>
+
+            <div class="grid-tarjetas" id="contenedorResultados"></div>
+            <p class="sin-resultados oculto" id="mensajeSinResultados">No encontramos resultados para tu búsqueda.</p>
+        </section>
+
+        <!-- ---------- SECCIÓN ACERCA DE ---------- -->
+        <section id="acerca" class="seccion">
+            <h2 class="titulo-seccion">Acerca de</h2>
+
+            <div class="tarjeta acerca-tarjeta">
+                <span class="acerca-logo">🌿 NaturaAtlas</span>
+                <p class="acerca-descripcion">
+                    NaturaAtlas es una aplicación web educativa e interactiva diseñada para explorar información
+                    básica sobre los continentes, la fauna representativa y las maravillas naturales del planeta.
+                    Su objetivo es acercar la geografía y la naturaleza a los estudiantes de una forma visual,
+                    sencilla y agradable.
+                </p>
+
+                <div class="acerca-datos">
+                    <div class="acerca-dato">
+                        <h3>Estudiante</h3>
+                        <p id="nombreEstudiante">Rafael Enrique Gonzalez Oporto</p>
+                    </div>
+                    <div class="acerca-dato">
+                        <h3>Tecnologías utilizadas</h3>
+                        <p>HTML5 · CSS3 · JavaScript</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================== MODAL DE INFORMACIÓN AMPLIADA ===================== -->
+    <div id="modal" class="modal-fondo">
+        <div class="modal-caja tarjeta">
+            <button id="btnCerrarModal" class="btn-cerrar-modal" aria-label="Cerrar">✕</button>
+            <img id="modalImagen" src="" alt="">
+            <div class="modal-info">
+                <span id="modalEtiqueta" class="modal-etiqueta"></span>
+                <h3 id="modalTitulo"></h3>
+                <p id="modalTexto"></p>
+                <ul id="modalLista" class="modal-lista"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
